@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="EmberATMReconMobile.Views.CBREntryPage"
+    Title="CBR Entry"
+    BackgroundColor="#F5F7FA">
+
+    <Grid RowDefinitions="*,Auto"
+          Padding="15">
+
+        <ScrollView Grid.Row="0">
+
+            <VerticalStackLayout Spacing="15">
+
+                <Label Text="Terminal ID"
+                       FontAttributes="Bold"
+                       TextColor="#183153"/>
+
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="10"
+                      RowDefinitions="Auto,Auto,Auto,Auto,Auto"
+                      >
+
+                    <Entry x:Name="TerminalIdEntry"
+                           Grid.Row="0"
+                           Grid.Column="0"
+                           Placeholder="Enter first 4 characters"
+                           TextChanged="OnTerminalIdTextChanged"
+                           ClearButtonVisibility="WhileEditing"/>
+
+                    <Button x:Name="FetchButton"
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Text="Fetch"
+                            IsEnabled="False"
+                            BackgroundColor="#1565C0"
+                            Clicked="OnFetchClicked"/>
+                    <Label x:Name="AtmAddressLabel"/>
+                    <Label x:Name="GlAccountLabel"/>
+                    <Label x:Name="BalanceLabel"/>
+                    <Label x:Name="CashLoadTypeLabel"/>
+                </Grid>
+
+                <ActivityIndicator
+                    x:Name="TerminalSearchLoader"
+                    IsVisible="False"
+                    IsRunning="False"
+                    Color="#1565C0"/>
+
+                <CollectionView
+                    x:Name="TerminalSuggestions"
+                    IsVisible="False"
+                    HeightRequest="180"
+                    SelectionMode="Single"
+                    SelectionChanged="OnTerminalSelected">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Padding="12">
+                                <Label Text="{Binding}"
+                                       FontSize="15"
+                                       TextColor="#222222"/>
+                            </Grid>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,*"
+              ColumnSpacing="10"
+              Padding="0,10">
+
+            <Button
+                x:Name="SaveButton"
+                Text="Save"
+                Grid.Column="0"
+                BackgroundColor="#1565C0"
+                Clicked="OnSaveClicked"/>
+
+            <Button
+                Text="Back"
+                Grid.Column="1"
+                BackgroundColor="#757575"
+                Clicked="OnBackClicked"/>
+
+        </Grid>
+    </Grid>
+</ContentPage>

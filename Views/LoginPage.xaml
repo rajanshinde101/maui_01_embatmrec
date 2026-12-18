@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="EmberATMReconMobile.Views.LoginPage"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#F5F1FA"
+    Title="Login">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Purple gradient header -->
+        <Border
+            Grid.Row="0"
+            StrokeThickness="0"
+            Padding="25,45,25,70">
+
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="1,1">
+                    <GradientStop Color="#512DA8"
+                                  Offset="0.0"/>
+                    <GradientStop Color="#852DBF"
+                                  Offset="0.6"/>
+                    <GradientStop Color="#C13C9B"
+                                  Offset="1.0"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <VerticalStackLayout
+                Spacing="12"
+                VerticalOptions="Start"
+                HorizontalOptions="Center">
+
+                <Image
+                    Source="ember_logo.webp"
+                    HeightRequest="65"
+                    WidthRequest="180"
+                    Aspect="AspectFit"/>
+
+                <Label
+                    Text="MatchPoint"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    TextColor="White"
+                    HorizontalOptions="Center"/>
+
+                <Label
+                    Text="The Complete Reconiliation Solution."
+                    FontSize="14"
+                    TextColor="#F1E6FA"
+                    HorizontalOptions="Center"/>
+
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Login card -->
+        <Border
+            Grid.Row="0"
+            Margin="22,230,22,0"
+            Padding="25,30"
+            BackgroundColor="White"
+            StrokeThickness="0"
+            StrokeShape="RoundRectangle 24"
+            VerticalOptions="Start">
+
+            <Border.Shadow>
+                <Shadow
+                    Brush="#40000000"
+                    Offset="0,5"
+                    Radius="15"
+                    Opacity="0.15"/>
+            </Border.Shadow>
+
+            <VerticalStackLayout
+                Spacing="18">
+
+                <Label
+                    Text="Welcome Back"
+                    FontSize="24"
+                    FontAttributes="Bold"
+                    TextColor="#30234A"
+                    HorizontalOptions="Center"/>
+
+                <Label
+                    Text="Sign in to continue"
+                    FontSize="14"
+                    TextColor="#81778F"
+                    HorizontalOptions="Center"/>
+
+                <Entry
+                    x:Name="UserIdEntry"
+                    BackgroundColor="#F7F4FA"
+                    TextColor="#30234A"
+                    PlaceholderColor="#A49AAF"
+                    HeightRequest="52"/>
+
+                <Entry
+                    x:Name="PasswordEntry"
+                    Placeholder="Password"
+                    BackgroundColor="#F7F4FA"
+                    TextColor="#30234A"
+                    PlaceholderColor="#A49AAF"
+                    HeightRequest="52"/>
+
+                <Label
+                    x:Name="MessageLabel"
+                    TextColor="#D32F2F"
+                    FontSize="13"
+                    HorizontalTextAlignment="Center"/>
+                <Button
+                    x:Name="LoginButton"
+                    Text="LOGIN"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontSize="16"
+                    HeightRequest="52"
+                    CornerRadius="14"
+                    Clicked="OnLoginClicked">
+                    <Button.Background>
+                        <LinearGradientBrush
+                            StartPoint="0,0"
+                            EndPoint="1,0">
+                            <GradientStop Color="#673AB7"
+                                          Offset="0.0"/>
+                            <GradientStop Color="#C13C9B"
+                                          Offset="1.0"/>
+                        </LinearGradientBrush>
+                    </Button.Background>
+
+                </Button>
+
+                <ActivityIndicator
+                    x:Name="LoadingIndicator"
+                    IsRunning="False"
+                    IsVisible="False"
+                    Color="#1565C0"/>
+
+
+
+            </VerticalStackLayout>
+
+        </Border>
+
+        <!-- Footer -->
+        <Label
+            Grid.Row="1"
+            Text="Powered by Ember Technologies"
+            FontSize="12"
+            TextColor="#92899E"
+            HorizontalOptions="Center"
+            Margin="0,0,0,20"/>
+
+    </Grid>
+</ContentPage>

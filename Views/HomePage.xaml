@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="EmberATMReconMobile.Views.HomePage"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#F5F1FA"
+    Title="Home">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+
+        <!-- Header -->
+        <Border
+            Grid.Row="0"
+            StrokeThickness="0"
+            Padding="22,35,22,25">
+
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0"
+                                     EndPoint="1,1">
+                    <GradientStop Color="#512DA8"
+                                  Offset="0.0"/>
+                    <GradientStop Color="#852DBF"
+                                  Offset="0.6"/>
+                    <GradientStop Color="#C13C9B"
+                                  Offset="1.0"/>
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Spacing="5">
+                    <Label
+                        Text="WELCOME TO"
+                        FontSize="11"
+                        TextColor="#E9DDF8"/>
+
+                    <Label
+                        Text="MatchPoint-ATM"
+                        FontSize="28"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="The complete recon solution."
+                        FontSize="13"
+                        TextColor="#F1E6FA"/>
+                </VerticalStackLayout>
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="#40FFFFFF"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    WidthRequest="48"
+                    HeightRequest="48"
+                    VerticalOptions="Center">
+
+                    <Image
+                        Source="matchpointlogo_login.webp"
+                        Aspect="AspectFit"
+                        Margin="5"/>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Main content -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="18,22,18,20"
+                                 Spacing="18">
+
+                <Label
+                    Text="Quick Access"
+                    FontSize="21"
+                    FontAttributes="Bold"
+                    TextColor="#30234A"/>
+
+                <Grid
+                    ColumnDefinitions="*,*,*"
+                    RowDefinitions="Auto,Auto,Auto,Auto"
+                    ColumnSpacing="12"
+                    RowSpacing="14">
+
+                    <!-- Row 1 -->
+                    <Border Grid.Row="0"
+                            Grid.Column="0"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="bar_chart.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Dashboard"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0"
+                            Grid.Column="1"
+                            Style="{StaticResource FeatureTileStyle}">
+                        
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="OnCbrEntryClicked"/>
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout 
+                            Spacing="10"
+                            HorizontalOptions="Center">
+                            
+                            <Image Source="cbrentry.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="CBR"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="0"
+                            Grid.Column="2"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="location.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Locate"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Row 2 -->
+                    <Border Grid.Row="1"
+                            Grid.Column="0"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="notification.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Notifications"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Grid.Column="1"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="trending_trans.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Trending"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="1"
+                            Grid.Column="2"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="download_arrow.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Download"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Row 3 -->
+                    <Border Grid.Row="2"
+                            Grid.Column="0"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="result.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Reports"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="2"
+                            Grid.Column="1"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="feature9.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Feature 9"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="2"
+                            Grid.Column="2"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="feature10.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Feature 10"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Row 4 -->
+                    <Border Grid.Row="3"
+                            Grid.Column="0"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="feature11.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Feature 11"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="AtmListTile"
+                            Grid.Row="3"
+                            Grid.Column="1"
+                            Style="{StaticResource FeatureTileStyle}">
+
+                        <!-- Handle tile click -->
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="OnGetAtmListClicked"
+                                NumberOfTapsRequired="1"/>
+                        </Border.GestureRecognizers>
+
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="atm_machine.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+
+                            <Label Text="ATM List"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                            <!-- Loading indicator -->
+                            <ActivityIndicator
+                                x:Name="AtmListLoader"
+                                IsVisible="False"
+                                IsRunning="False"
+                                Color="#1565C0"
+                                HeightRequest="25"
+                                WidthRequest="25"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border Grid.Row="3"
+                            Grid.Column="2"
+                            Style="{StaticResource FeatureTileStyle}">
+                        <VerticalStackLayout Spacing="10"
+                                             HorizontalOptions="Center">
+                            <Image Source="help.png"
+                                   HeightRequest="38"
+                                   WidthRequest="38"
+                                   Aspect="AspectFit"/>
+                            <Label Text="Contact Us"
+                                   Style="{StaticResource FeatureLabelStyle}"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Temporary bottom navigation preview -->
+        <Border
+            Grid.Row="2"
+            BackgroundColor="#512DA8"
+            StrokeThickness="0"
+            Padding="8,12"
+            StrokeShape="RoundRectangle 22"
+            Margin="12,5,12,12">
+
+            <Grid ColumnDefinitions="*,*,*,*">
+
+                <VerticalStackLayout Grid.Column="0"
+                                     Spacing="4"
+                                     HorizontalOptions="Center">
+                    <Image Source="home.png"
+                           HeightRequest="22"
+                           WidthRequest="22"/>
+                    <Label Text="Home"
+                           FontSize="11"
+                           TextColor="#FFFFFF"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     Spacing="4"
+                                     HorizontalOptions="Center">
+                    <Image Source="portfolio.png"
+                           HeightRequest="22"
+                           WidthRequest="22"/>
+                    <Label Text="Portfolio"
+                           FontSize="11"
+                           TextColor="#FFFFFF"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="2"
+                                     Spacing="4"
+                                     HorizontalOptions="Center">
+                    <Image Source="invest.png"
+                           HeightRequest="22"
+                           WidthRequest="22"/>
+                    <Label Text="Invest"
+                           FontSize="11"
+                           TextColor="#FFFFFF"/>
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Grid.Column="3"
+                                     Spacing="4"
+                                     HorizontalOptions="Center">
+                    <Image Source="help.png"
+                           HeightRequest="22"
+                           WidthRequest="22"/>
+                    <Label Text="Quick Help"
+                           FontSize="11"
+                           TextColor="#FFFFFF"/>
+                </VerticalStackLayout>
+
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

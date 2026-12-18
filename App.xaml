@@ -1,0 +1,59 @@
+﻿<Application xmlns:local="clr-namespace:EmberATMReconMobile"
+             x:Class="EmberATMReconMobile.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml"/>
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <Color x:Key="Primary">#32116F</Color>
+            <Color x:Key="PrimaryDark">#220B50</Color>
+            <Color x:Key="Secondary">#811962</Color>
+            <Color x:Key="Accent">#009FDB</Color>
+
+            <Color x:Key="PageBackground">#F7F4FA</Color>
+            <Color x:Key="CardBackground">#FFFFFF</Color>
+
+            <Color x:Key="PrimaryText">#24212A</Color>
+            <Color x:Key="SecondaryText">#77717D</Color>
+
+            <Color x:Key="Success">#159B70</Color>
+            <Color x:Key="Error">#D83B50</Color>
+
+            <Style x:Key="FeatureTileStyle"
+                    TargetType="Border">
+                <Setter Property="BackgroundColor"
+                        Value="White"/>
+                <Setter Property="StrokeThickness"
+                        Value="0"/>
+                <Setter Property="StrokeShape"
+                        Value="RoundRectangle 18"/>
+                <Setter Property="Padding"
+                        Value="8,16"/>
+                <Setter Property="HeightRequest"
+                        Value="112"/>
+                <Setter Property="Shadow">
+                    <Setter.Value>
+                        <Shadow Brush="#30000000"
+                                Offset="0,3"
+                                Radius="8"
+                                Opacity="0.12"/>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="FeatureLabelStyle"
+                    TargetType="Label">
+                <Setter Property="FontSize"
+                        Value="11"/>
+                <Setter Property="TextColor"
+                        Value="#30234A"/>
+                <Setter Property="HorizontalTextAlignment"
+                        Value="Center"/>
+                <Setter Property="HorizontalOptions"
+                        Value="Center"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
