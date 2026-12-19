@@ -1,0 +1,408 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:microcharts="clr-namespace:Microcharts.Maui;assembly=Microcharts.Maui"
+    x:Class="EmberATMReconMobile.Views.DashboardChart"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False"
+    BackgroundColor="#F5F1FA"
+    Title="Dashboard">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- ================================= -->
+        <!-- HEADER -->
+        <!-- ================================= -->
+
+        <Border
+            Grid.Row="0"
+            StrokeThickness="0"
+            Padding="20,30,20,22">
+
+            <Border.Background>
+                <LinearGradientBrush
+                    StartPoint="0,0"
+                    EndPoint="1,1">
+
+                    <GradientStop
+                        Color="#512DA8"
+                        Offset="0.0"/>
+
+                    <GradientStop
+                        Color="#852DBF"
+                        Offset="0.6"/>
+
+                    <GradientStop
+                        Color="#C13C9B"
+                        Offset="1.0"/>
+
+                </LinearGradientBrush>
+            </Border.Background>
+
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  ColumnSpacing="15">
+
+                <!-- BACK BUTTON -->
+
+                <Label
+                    Grid.Column="0"
+                    Text="←"
+                    FontSize="28"
+                    TextColor="White"
+                    VerticalOptions="Center">
+
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Tapped="OnBackClicked"/>
+                    </Label.GestureRecognizers>
+
+                </Label>
+
+                <!-- TITLE -->
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="3"
+                    VerticalOptions="Center">
+
+                    <Label
+                        Text="Dashboard"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="MatchPoint-ATM Analytics"
+                        FontSize="12"
+                        TextColor="#F1E6FA"/>
+
+                </VerticalStackLayout>
+
+                <!-- LOGO -->
+
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#40FFFFFF"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    WidthRequest="46"
+                    HeightRequest="46"
+                    VerticalOptions="Center">
+
+                    <Image
+                        Source="matchpointlogo_login.webp"
+                        Aspect="AspectFit"
+                        Margin="5"/>
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+        <!-- ================================= -->
+        <!-- MAIN CONTENT -->
+        <!-- ================================= -->
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="16,20,16,25"
+                Spacing="18">
+
+                <!-- EXECUTIVE SUMMARY -->
+
+                <Label
+                    Text="Executive Summary"
+                    FontSize="21"
+                    FontAttributes="Bold"
+                    TextColor="#30234A"/>
+
+                <!-- KPI CARDS -->
+
+                <Grid
+                    ColumnDefinitions="*,*,*"
+                    RowDefinitions="Auto,Auto"
+                    ColumnSpacing="12"
+                    RowSpacing="12">
+
+                    <!-- TOTAL ATMS -->
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        BackgroundColor="White"
+                        Stroke="#E6DFF0"
+                        StrokeShape="RoundRectangle 10"
+                        Padding="14">
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Total ATMs"
+                                FontSize="12"
+                                TextColor="#786C87"/>
+
+                            <Label
+                                x:Name="TotalAtmsLabel"
+                                Text="1240"
+                                FontSize="23"
+                                FontAttributes="Bold"
+                                TextColor="#30234A"/>
+
+                            <Label
+                                Text="Active ATMs"
+                                FontSize="11"
+                                TextColor="#92889D"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- TOTAL TRANSACTIONS -->
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        BackgroundColor="White"
+                        Stroke="#E6DFF0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14">
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Total Txns"
+                                FontSize="11"
+                                TextColor="#786C87"/>
+
+                            <Label
+                                x:Name="TotalTransactionsLabel"
+                                Text="18,350"
+                                FontSize="23"
+                                FontAttributes="Bold"
+                                TextColor="#30234A"/>
+
+                            <Label
+                                Text="Daily Volume"
+                                FontSize="11"
+                                TextColor="#92889D"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- RECONCILIATION -->
+
+                    <Border
+                        Grid.Row="0"
+                        Grid.Column="2"
+                        BackgroundColor="White"
+                        Stroke="#E6DFF0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14">
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Recon %"
+                                FontSize="12"
+                                TextColor="#786C87"/>
+
+                            <Label
+                                x:Name="ReconciliationLabel"
+                                Text="86%"
+                                FontSize="23"
+                                FontAttributes="Bold"
+                                TextColor="#2E7D32"/>
+
+                            <Label
+                                Text="Overall Matched"
+                                FontSize="11"
+                                TextColor="#92889D"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- MATCHED -->
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        BackgroundColor="White"
+                        Stroke="#E6DFF0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14">
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Matched Txns"
+                                FontSize="12"
+                                TextColor="#786C87"/>
+
+                            <Label
+                                x:Name="MatchedLabel"
+                                Text="15,000"
+                                FontSize="23"
+                                FontAttributes="Bold"
+                                TextColor="#30234A"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- UNMATCHED -->
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        BackgroundColor="White"
+                        Stroke="#E6DFF0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14">
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Unmatched Txns"
+                                FontSize="12"
+                                TextColor="#786C87"/>
+
+                            <Label
+                                x:Name="UnmatchedLabel"
+                                Text="3,350"
+                                FontSize="23"
+                                FontAttributes="Bold"
+                                TextColor="#C62828"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                    <!-- CASH DIFFERENCE -->
+
+                    <Border
+                        Grid.Row="1"
+                        Grid.Column="2"
+                        BackgroundColor="White"
+                        Stroke="#E6DFF0"
+                        StrokeShape="RoundRectangle 14"
+                        Padding="14">
+
+                        <VerticalStackLayout Spacing="7">
+
+                            <Label
+                                Text="Cash Diff"
+                                FontSize="12"
+                                TextColor="#786C87"/>
+
+                            <Label
+                                x:Name="CashDifferenceLabel"
+                                Text="22,500"
+                                FontSize="23"
+                                FontAttributes="Bold"
+                                TextColor="#30234A"/>
+
+                        </VerticalStackLayout>
+
+                    </Border>
+
+                </Grid>
+
+                <!-- ================================= -->
+                <!-- ANALYTICS -->
+                <!-- ================================= -->
+
+                <Label
+                    Text="Analytics"
+                    FontSize="21"
+                    FontAttributes="Bold"
+                    TextColor="#30234A"/>
+
+                <!-- CHART CAROUSEL -->
+
+                <CarouselView
+                    x:Name="ChartsCarousel"
+                    HeightRequest="450"
+                    Loop="False"
+                    IndicatorView="ChartsIndicator">
+
+                    <CarouselView.ItemTemplate>
+
+                        <DataTemplate>
+
+                            <Border
+                                BackgroundColor="White"
+                                Stroke="#E6DFF0"
+                                StrokeShape="RoundRectangle 16"
+                                Padding="14"
+                                Margin="3">
+
+                                <Grid
+                                    RowDefinitions="Auto,*,Auto,Auto"
+                                    RowSpacing="12">
+
+                                    <!-- CHART TITLE -->
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Text="{Binding Title}"
+                                        FontSize="18"
+                                        FontAttributes="Bold"
+                                        TextColor="#30234A"/>
+
+                                    <!-- MICROCHARTS -->
+
+                                    <microcharts:ChartView
+                                        Grid.Row="1"
+                                        Chart="{Binding Chart}"
+                                        HeightRequest="300"/>
+
+                                    <!-- LOADING -->
+
+                                    <ActivityIndicator
+                                        Grid.Row="2"
+                                        IsRunning="{Binding IsLoading}"
+                                        IsVisible="{Binding IsLoading}"
+                                        Color="#852DBF"/>
+
+                                    <!-- REFRESH -->
+
+                                    <Button
+                                        Grid.Row="3"
+                                        Text="Refresh"
+                                        BackgroundColor="#512DA8"
+                                        TextColor="White"
+                                        CornerRadius="10"
+                                        Clicked="OnRefreshChartClicked"/>
+
+                                </Grid>
+
+                            </Border>
+
+                        </DataTemplate>
+
+                    </CarouselView.ItemTemplate>
+
+                </CarouselView>
+
+                <!-- CAROUSEL INDICATOR -->
+
+                <IndicatorView
+                    x:Name="ChartsIndicator"
+                    HorizontalOptions="Center"
+                    IndicatorColor="#D6C9E8"
+                    SelectedIndicatorColor="#852DBF"
+                    IndicatorSize="8"/>
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

@@ -96,8 +96,8 @@ public class ApiService
 
         if (string.IsNullOrWhiteSpace(accessToken))
         {
-            throw new UnauthorizedAccessException(
-                "Access token not found. Please login again.");
+            throw new AuthenticationException(
+            "Your session is not available. Please login again.");
         }
 
         // Construct HTTP request
@@ -200,6 +200,32 @@ public class ApiService
                     decryptedResponse =
                         _encryptionService.Decrypt(
                             encryptedText);
+                    try
+                    {
+                        using var document =
+                            System.Text.Json.JsonDocument.Parse(decryptedResponse);
+
+                        var root = document.RootElement;
+
+                        if (root.ValueKind ==
+                            System.Text.Json.JsonValueKind.Object &&
+                            root.TryGetProperty("statusCode", out var status))
+                        {
+                            if (status.ValueKind ==
+                                    System.Text.Json.JsonValueKind.Number &&
+                                status.TryGetInt32(out int apiStatus) &&
+                                apiStatus == 100)
+                            {
+                                throw new AuthenticationException(
+                                    "Your session has expired. Please login again.");
+                            }
+                        }
+                    }
+                    catch (System.Text.Json.JsonException)
+                    {
+                        // Some API responses may not be JSON.
+                        // Leave normal response handling unchanged.
+                    }
                 }
                 catch (Exception ex)
                 {
@@ -228,8 +254,8 @@ public class ApiService
                 if (response.StatusCode ==
                     HttpStatusCode.Unauthorized)
                 {
-                    throw new UnauthorizedAccessException(
-                        "Access token expired or unauthorized.");
+                    throw new AuthenticationException(
+                    "Your session has expired. Please login again.");
                 }
 
                 throw new HttpRequestException(
@@ -379,4 +405,47 @@ public class ApiService
                 PropertyNameCaseInsensitive = true
             });
     }
+
+    public async Task<List<Chart1BarChart>> GetChart1BarChartDataAsync(int ChartNo)
+    {
+        string endpoint =
+            $"GetChart/{Uri.EscapeDataString(ChartNo.ToString())}";
+
+        string response = await GetAsync(endpoint);
+
+        using var document = JsonDocument.Parse(response);
+
+        JsonElement root = document.RootElement;
+
+        int statusCode =
+            root.GetProperty("statusCode").GetInt32();
+
+        if (statusCode != 200)
+        {
+            throw new Exception(
+                root.GetProperty("error").GetString());
+        }
+
+        JsonElement listOutput =
+            root.GetProperty("listOutput");
+
+        var chartData = new List<Chart1BarChart>();
+
+        if (listOutput.ValueKind != JsonValueKind.Array ||
+            listOutput.GetArrayLength() == 0)
+        {
+            return chartData;
+        }
+
+        return JsonSerializer.Deserialize<List<Chart1BarChart>>(
+            listOutput.GetRawText(),
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+                NumberHandling =System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
+            }) ?? chartData;
+    }
+
+
+
 }

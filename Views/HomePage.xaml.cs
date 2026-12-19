@@ -2,19 +2,26 @@ using System.Diagnostics;
 using EmberATMReconMobile.Services;
 
 using Log = Serilog.Log;
+
 namespace EmberATMReconMobile.Views;
 
 public partial class HomePage : ContentPage
 {
 	private readonly ApiService _apiService;
 	private bool _isAtmListLoading = false;
+	private readonly AppErrorHandler _errorHandler;
+	private readonly TokenService _tokenService;
 
-	public HomePage(ApiService apiService)
+	public HomePage(ApiService apiService, AppErrorHandler errorHandler, TokenService tokenService)
 	{
 		InitializeComponent();
 
 		_apiService = apiService;
+		_errorHandler = errorHandler;
+		_tokenService = tokenService;
 	}
+
+
 
 	private async void OnGetAtmListClicked(
 	object sender,
@@ -41,6 +48,10 @@ public partial class HomePage : ContentPage
 			Serilog.Log.Information(
 				"Fetching ATM list");
 
+			// TEMPORARY TEST ONLY
+			// Remove after testing
+			_tokenService.ClearTokens();
+
 			// Call API
 			string response =
 				await _apiService.GetCbrentryAtmListAsync();
@@ -58,11 +69,12 @@ public partial class HomePage : ContentPage
 			Serilog.Log.Error(
 				ex,
 				"Error fetching ATM list");
+			await _errorHandler.HandleAsync(ex);
 
-			await DisplayAlertAsync(
-				"Error",
-				ex.Message,
-				"OK");
+			// await DisplayAlertAsync(
+			// 	"Error",
+			// 	ex.Message,
+			// 	"OK");
 		}
 		finally
 		{
@@ -80,11 +92,19 @@ public partial class HomePage : ContentPage
 		}
 	}
 
+	private async void OnDashboardClicked(
+	object sender,
+	TappedEventArgs e)
+	{
+		await Shell.Current.GoToAsync(
+			nameof(DashboardChart));
+	}
+
 	private async void OnCbrEntryClicked(
-    object sender,
-    TappedEventArgs e)
-{
-    await Shell.Current.GoToAsync(
-        nameof(CBREntryPage));
-}
+	object sender,
+	TappedEventArgs e)
+	{
+		await Shell.Current.GoToAsync(
+			nameof(CBREntryPage));
+	}
 }

@@ -86,12 +86,21 @@
                     <Border Grid.Row="0"
                             Grid.Column="0"
                             Style="{StaticResource FeatureTileStyle}">
+
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Tapped="OnDashboardClicked"/>
+                        </Border.GestureRecognizers>
+
+
                         <VerticalStackLayout Spacing="10"
                                              HorizontalOptions="Center">
+                           
                             <Image Source="bar_chart.png"
                                    HeightRequest="38"
                                    WidthRequest="38"
                                    Aspect="AspectFit"/>
+
                             <Label Text="Dashboard"
                                    Style="{StaticResource FeatureLabelStyle}"/>
                         </VerticalStackLayout>
@@ -100,16 +109,16 @@
                     <Border Grid.Row="0"
                             Grid.Column="1"
                             Style="{StaticResource FeatureTileStyle}">
-                        
+
                         <Border.GestureRecognizers>
                             <TapGestureRecognizer
                                 Tapped="OnCbrEntryClicked"/>
                         </Border.GestureRecognizers>
 
-                        <VerticalStackLayout 
+                        <VerticalStackLayout
                             Spacing="10"
                             HorizontalOptions="Center">
-                            
+
                             <Image Source="cbrentry.png"
                                    HeightRequest="38"
                                    WidthRequest="38"

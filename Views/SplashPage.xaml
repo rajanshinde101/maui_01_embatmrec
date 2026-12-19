@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="EmberATMReconMobile.Views.SplashPage"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="#512DA8">
+
+    <Grid
+         RowDefinitions="*"
+    ColumnDefinitions="*">
+
+        <!-- Full-screen background -->
+    <Image
+        Grid.Row="0"
+        Grid.Column="0"
+        Source="splash_background.png"
+        Aspect="AspectFill"
+        HorizontalOptions="Fill"
+        VerticalOptions="Fill"
+        InputTransparent="True"/>
+
+    <!-- Animated GIF centered on screen -->
+    <Image
+        x:Name="SplashAnimation"
+        Grid.Row="0"
+        Grid.Column="0"
+        WidthRequest="180"
+        HeightRequest="180"
+        Aspect="AspectFit"
+        IsAnimationPlaying="True"
+        HorizontalOptions="Center"
+        VerticalOptions="Center"/>
+
+    </Grid>
+
+</ContentPage>

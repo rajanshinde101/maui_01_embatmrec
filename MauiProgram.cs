@@ -3,6 +3,7 @@ using EmberATMReconMobile.Services;
 using Microsoft.Extensions.DependencyInjection;
 using EmberATMReconMobile.Views;
 using Serilog;
+using Microcharts.Maui;
 
 namespace EmberATMReconMobile;
 
@@ -15,6 +16,7 @@ public static class MauiProgram
 
 		builder
 			.UseMauiApp<App>()
+			.UseMicrocharts()
 			.ConfigureFonts(fonts =>
 			{
 				fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
@@ -23,7 +25,8 @@ public static class MauiProgram
 
 		builder.Services.AddSingleton<TokenService>();
 		builder.Services.AddSingleton<UserSessionService>();
-		
+		builder.Services.AddSingleton<AppErrorHandler>();
+
 		builder.Services.AddSingleton(provider =>
 		{
 			// Supply these from your excluded local development
@@ -38,14 +41,14 @@ public static class MauiProgram
 		client =>
 		{
 			client.BaseAddress = new Uri(ApiConfiguration.BaseUrl);
-			client.Timeout = TimeSpan.FromSeconds(30);
+			client.Timeout = TimeSpan.FromSeconds(120);
 		});
 
 		builder.Services.AddHttpClient<AuthenticationService>(
 		client =>
 		{
 			client.BaseAddress = new Uri(ApiConfiguration.BaseUrl);
-			client.Timeout = TimeSpan.FromSeconds(30);
+			client.Timeout = TimeSpan.FromSeconds(120);
 		});
 
 		
@@ -54,6 +57,8 @@ public static class MauiProgram
 		builder.Services.AddTransient<HomePage>();
 		builder.Services.AddTransient<AppShell>();
 		builder.Services.AddTransient<CBREntryPage>();
+		builder.Services.AddTransient<DashboardChart>();
+		builder.Services.AddTransient<SplashPage>();
 
 
 #if DEBUG

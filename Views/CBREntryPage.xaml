@@ -37,6 +37,7 @@
                             IsEnabled="False"
                             BackgroundColor="#1565C0"
                             Clicked="OnFetchClicked"/>
+                            
                     <Label x:Name="AtmAddressLabel"/>
                     <Label x:Name="GlAccountLabel"/>
                     <Label x:Name="BalanceLabel"/>

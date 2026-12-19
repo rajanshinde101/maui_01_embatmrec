@@ -9,7 +9,9 @@ public partial class AppShell : Shell
         InitializeComponent();
 
         Routing.RegisterRoute(nameof(CBREntryPage), typeof(CBREntryPage));
+        Routing.RegisterRoute(nameof(DashboardChart), new DiRouteFactory<DashboardChart>(services));
 
+        
         // Resolve LoginPage using dependency injection
         var loginPage = services.GetRequiredService<
             Views.LoginPage>();
@@ -22,6 +24,19 @@ public partial class AppShell : Shell
         if (loginShellContent != null)
         {
             loginShellContent.Content = loginPage;
+        }
+        
+
+        var splashShellContent = Items
+            .OfType<ShellContent>()
+            .FirstOrDefault(x => x.Route == "SplashPage");
+
+        if (splashShellContent != null)
+        {
+            splashShellContent.Content =
+                services.GetRequiredService<SplashPage>();
+
+            CurrentItem = splashShellContent;
         }
     }
 }
@@ -46,4 +61,4 @@ public sealed class DiRouteFactory<T> : RouteFactory
     {
         return services.GetRequiredService<T>();
     }
-}   
+}

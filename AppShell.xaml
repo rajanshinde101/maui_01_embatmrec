@@ -7,6 +7,12 @@
     FlyoutBehavior="Disabled"
     >
 
+    <!-- Splash page: Initial screen -->
+    <ShellContent
+        Title="Splash"
+        Route="SplashPage"
+        ContentTemplate="{DataTemplate views:SplashPage}" />
+        
     <ShellContent
         Title="Login"
         Route="LoginPage"

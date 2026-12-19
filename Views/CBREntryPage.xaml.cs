@@ -9,16 +9,18 @@ namespace EmberATMReconMobile.Views;
 public partial class CBREntryPage : ContentPage
 {
 	private readonly ApiService _apiService;
+	private readonly AppErrorHandler _errorHandler;
 
 	private CancellationTokenSource? _searchCts;
 	private bool _terminalSelected;
 	private bool _isFetching;
 	private bool _settingTerminalSelection;
 
-	public CBREntryPage(ApiService apiService)
+	public CBREntryPage(ApiService apiService, AppErrorHandler errorHandler)
 	{
 		InitializeComponent();
 		_apiService = apiService;
+		_errorHandler = errorHandler;
 	}
 
 	private async void OnTerminalIdTextChanged(object sender, TextChangedEventArgs e)
@@ -70,9 +72,8 @@ public partial class CBREntryPage : ContentPage
 		}
 		catch (Exception ex)
 		{
-			Serilog.Log.Error(
-				ex,
-				"Terminal ID search failed");
+			//Serilog.Log.Error(ex, "Terminal ID search failed");
+			await _errorHandler.HandleAsync(ex);
 
 			if (!cts.IsCancellationRequested)
 				TerminalSuggestions.IsVisible = false;
@@ -110,6 +111,7 @@ public partial class CBREntryPage : ContentPage
 	object sender,
 	EventArgs e)
 	{
+		
 		if (_isFetching || !_terminalSelected)
 			return;
 
@@ -152,6 +154,7 @@ public partial class CBREntryPage : ContentPage
 			Serilog.Log.Error(
 				ex,
 				"Error fetching ATM details");
+			    await _errorHandler.HandleAsync(ex);
 
 			await DisplayAlertAsync(
 				"Error",

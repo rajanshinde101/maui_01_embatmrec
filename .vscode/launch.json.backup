@@ -8,8 +8,7 @@
             "name": "MAUI Android - Debug",
             "type": "dotnet",
             "request": "launch",
-            "projectPath": "${workspaceFolder}/EmberATMReconMobile.csproj",
-            "launchTarget": "Android"
+            "projectPath": "${workspaceFolder}/EmberATMReconMobile.csproj"
         }
     ]
 }
