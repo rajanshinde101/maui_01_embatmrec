@@ -12,6 +12,8 @@ public class DashboardChartItem : INotifyPropertyChanged
 
     private Chart? _chart;
 
+    public bool ShowDatePicker => ChartNo == 2;
+
     public Chart? Chart
     {
         get => _chart;

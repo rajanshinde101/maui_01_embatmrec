@@ -1,29 +1,34 @@
-
 <Shell
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:EmberATMReconMobile.Views"
     x:Class="EmberATMReconMobile.AppShell"
-    FlyoutBehavior="Disabled"
-    >
+    FlyoutBehavior="Disabled">
 
     <!-- Splash page: Initial screen -->
     <ShellContent
         Title="Splash"
         Route="SplashPage"
-        ContentTemplate="{DataTemplate views:SplashPage}" />
-        
+        ContentTemplate="{DataTemplate views:SplashPage}"/>
+
+    
+
     <ShellContent
         Title="Login"
         Route="LoginPage"
-        ContentTemplate="{DataTemplate views:LoginPage}" />
-        
-     <ShellContent
+        ContentTemplate="{DataTemplate views:LoginPage}"/>
+
+    <ShellContent
+        Route="CBREntryPage"
+        ContentTemplate="{DataTemplate views:CBREntryPage}"/>
+
+
+    <ShellContent
         Title="Home"
         Route="HomePage"
-        ContentTemplate="{DataTemplate views:HomePage}" />
-   
-    
+        ContentTemplate="{DataTemplate views:HomePage}"/>
+
+
 
 
 </Shell>

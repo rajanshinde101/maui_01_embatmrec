@@ -48,9 +48,6 @@ public partial class HomePage : ContentPage
 			Serilog.Log.Information(
 				"Fetching ATM list");
 
-			// TEMPORARY TEST ONLY
-			// Remove after testing
-			_tokenService.ClearTokens();
 
 			// Call API
 			string response =

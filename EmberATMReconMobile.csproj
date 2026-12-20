@@ -33,7 +33,7 @@
 
 
 		<!-- Display name -->
-		<ApplicationTitle>MatchPoint</ApplicationTitle>
+		<ApplicationTitle>MatchPoint-ATM</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>in.embertechnologies.emberatmreconmobile</ApplicationId>

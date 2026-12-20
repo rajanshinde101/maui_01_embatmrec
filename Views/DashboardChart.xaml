@@ -106,6 +106,25 @@
         <!-- MAIN CONTENT -->
         <!-- ================================= -->
 
+        <Grid
+            IsVisible="{Binding ShowDatePicker}"
+            ColumnDefinitions="Auto,*"
+            ColumnSpacing="10">
+
+            <Label
+                Grid.Column="0"
+                Text="Recon Date"
+                VerticalOptions="Center"
+                TextColor="#30234A"/>
+
+            <DatePicker
+                Grid.Column="1"
+                Format="dd-MMM-yyyy"
+                DateSelected="OnReconDateSelected"
+                TextColor="#30234A"/>
+
+        </Grid>
+
         <ScrollView Grid.Row="1">
 
             <VerticalStackLayout
@@ -329,6 +348,8 @@
                     x:Name="ChartsCarousel"
                     HeightRequest="450"
                     Loop="False"
+                    PositionChanged="ChartCarousel_PositionChanged"
+                    Position="0"
                     IndicatorView="ChartsIndicator">
 
                     <CarouselView.ItemTemplate>

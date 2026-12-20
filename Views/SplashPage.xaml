@@ -8,20 +8,20 @@
     BackgroundColor="#512DA8">
 
     <Grid
-         RowDefinitions="*"
-    ColumnDefinitions="*">
+        RowDefinitions="*"
+        ColumnDefinitions="*">
 
         <!-- Full-screen background -->
-    <Image
-        Grid.Row="0"
-        Grid.Column="0"
-        Source="splash_background.png"
-        Aspect="AspectFill"
-        HorizontalOptions="Fill"
-        VerticalOptions="Fill"
-        InputTransparent="True"/>
+        <Image
+            Grid.Row="0"
+            Grid.Column="0"
+            Source="splash_background.png"
+            Aspect="AspectFill"
+            HorizontalOptions="Fill"
+            VerticalOptions="Fill"
+            InputTransparent="True"/>
 
-    <!-- Animated GIF centered on screen -->
+        <!-- Animated GIF centered on screen
     <Image
         x:Name="SplashAnimation"
         Grid.Row="0"
@@ -31,7 +31,17 @@
         Aspect="AspectFit"
         IsAnimationPlaying="True"
         HorizontalOptions="Center"
-        VerticalOptions="Center"/>
+        VerticalOptions="Center"/> -->
+
+        <Image
+            x:Name="EmberLogo"
+            Source="matchpoint_logo.gif"
+            HeightRequest="250"
+            WidthRequest="320"
+            Aspect="AspectFit"
+            HorizontalOptions="Center"
+            VerticalOptions="Center"
+            Scale="1"/>
 
     </Grid>
 

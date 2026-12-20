@@ -41,14 +41,14 @@ public static class MauiProgram
 		client =>
 		{
 			client.BaseAddress = new Uri(ApiConfiguration.BaseUrl);
-			client.Timeout = TimeSpan.FromSeconds(120);
+			client.Timeout = TimeSpan.FromSeconds(60);
 		});
 
 		builder.Services.AddHttpClient<AuthenticationService>(
 		client =>
 		{
 			client.BaseAddress = new Uri(ApiConfiguration.BaseUrl);
-			client.Timeout = TimeSpan.FromSeconds(120);
+			client.Timeout = TimeSpan.FromSeconds(60);
 		});
 
 		

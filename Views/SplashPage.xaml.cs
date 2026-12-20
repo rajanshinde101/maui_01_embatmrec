@@ -6,19 +6,29 @@ namespace EmberATMReconMobile.Views;
 public partial class SplashPage : ContentPage
 {
     private bool _navigationStarted = false;
+    private bool _isAnimating = false;
+
+    // Splash screen duration in milliseconds
+    private const int SplashDuration = 2000;
 
     public SplashPage()
     {
         InitializeComponent();
-        SplashAnimation.Source =
-            ImageSource.FromStream(() =>
-                FileSystem.Current
-                    .OpenAppPackageFileAsync(
-                        "matchpoint_logo.gif")
-                    .GetAwaiter()
-                    .GetResult());
     }
 
+    // protected override async void OnAppearing()
+    // {
+    //     base.OnAppearing();
+
+    //     if (_navigationStarted)
+    //         return;
+
+    //     _navigationStarted = true;
+
+    //     await Task.Delay(3000);
+
+    //     await Shell.Current.GoToAsync("//LoginPage");
+    // }
     protected override async void OnAppearing()
     {
         base.OnAppearing();
@@ -30,29 +40,68 @@ public partial class SplashPage : ContentPage
 
         try
         {
-            Debug.WriteLine("SplashPage displayed");
+            // Initial logo size
+            EmberLogo.Scale = 1.0;
 
-            // Configurable delay
-            await Task.Delay(
-                SplashConfiguration.SplashDuration);
+            // First Zoom In
+            await EmberLogo.ScaleTo(
+                1.15, 500, Easing.CubicInOut);
 
-            Debug.WriteLine("Splash delay completed");
+            // First Zoom Out
+            await EmberLogo.ScaleTo(
+                1.0, 500, Easing.CubicInOut);
+
+            // Second Zoom In
+            await EmberLogo.ScaleTo(
+                1.15, 500, Easing.CubicInOut);
+
+            // Second Zoom Out
+            await EmberLogo.ScaleTo(
+                1.0, 500, Easing.CubicInOut);
+
+            // Wait for 1 second
+            await Task.Delay(SplashDuration);
 
             // Navigate to LoginPage
+            //await Shell.Current.GoToAsync("//CBREntryPage");
             await Shell.Current.GoToAsync("//LoginPage");
-
-            Debug.WriteLine("Navigated to LoginPage");
         }
         catch (Exception ex)
         {
-            Debug.WriteLine(
-                $"Splash navigation error: {ex}");
-
-            Serilog.Log.Error(
-                ex,
-                "Splash navigation failed");
-
-            _navigationStarted = false;
+            System.Diagnostics.Debug.WriteLine(
+                $"Splash screen error: {ex}");
         }
     }
+
+    protected override void OnDisappearing()
+    {
+        base.OnDisappearing();
+
+        _isAnimating = false;
+    }
+
+/*    private async Task AnimateLogo()
+    {
+        while (_isAnimating)
+        {
+            // Zoom In
+            await EmberLogo.ScaleTo(
+                1.15,
+                700,
+                Easing.CubicInOut);
+
+            if (!_isAnimating)
+                break;
+
+            // Zoom Out
+            await EmberLogo.ScaleTo(
+                1.0,
+                700,
+                Easing.CubicInOut);
+        }
+
+        // Reset logo size
+        EmberLogo.Scale = 1.0;
+    }*/
+
 }

@@ -92,6 +92,7 @@
 
                 <Entry
                     x:Name="UserIdEntry"
+                    Placeholder="User ID"
                     BackgroundColor="#F7F4FA"
                     TextColor="#30234A"
                     PlaceholderColor="#A49AAF"
@@ -100,6 +101,7 @@
                 <Entry
                     x:Name="PasswordEntry"
                     Placeholder="Password"
+                    IsPassword="True"
                     BackgroundColor="#F7F4FA"
                     TextColor="#30234A"
                     PlaceholderColor="#A49AAF"

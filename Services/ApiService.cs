@@ -406,6 +406,88 @@ public class ApiService
             });
     }
 
+    
+
+    public async Task<List<Chart2PieChart>> GetChart2PieChartDataAsync(int ChartNo)
+    {
+        string endpoint =
+            $"GetChart/{Uri.EscapeDataString(ChartNo.ToString())}";
+
+        string response = await GetAsync(endpoint);
+
+        using var document = JsonDocument.Parse(response);
+
+        JsonElement root = document.RootElement;
+
+        int statusCode =
+            root.GetProperty("statusCode").GetInt32();
+
+        if (statusCode != 200)
+        {
+            throw new Exception(
+                root.GetProperty("error").GetString());
+        }
+
+        JsonElement listOutput =
+            root.GetProperty("listOutput");
+
+        var chartData = new List<Chart2PieChart>();
+
+        if (listOutput.ValueKind != JsonValueKind.Array ||
+            listOutput.GetArrayLength() == 0)
+        {
+            return chartData;
+        }
+
+        return JsonSerializer.Deserialize<List<Chart2PieChart>>(
+            listOutput.GetRawText(),
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+                NumberHandling =System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
+            }) ?? chartData;
+    }
+
+    public async Task<List<Chart3LineChart>> GetChart3LineChartDataAsync(int ChartNo)
+    {
+        string endpoint =
+            $"GetChart/{Uri.EscapeDataString(ChartNo.ToString())}";
+
+        string response = await GetAsync(endpoint);
+
+        using var document = JsonDocument.Parse(response);
+
+        JsonElement root = document.RootElement;
+
+        int statusCode =
+            root.GetProperty("statusCode").GetInt32();
+
+        if (statusCode != 200)
+        {
+            throw new Exception(
+                root.GetProperty("error").GetString());
+        }
+
+        JsonElement listOutput =
+            root.GetProperty("listOutput");
+
+        var chartData = new List<Chart3LineChart>();
+
+        if (listOutput.ValueKind != JsonValueKind.Array ||
+            listOutput.GetArrayLength() == 0)
+        {
+            return chartData;
+        }
+
+        return JsonSerializer.Deserialize<List<Chart3LineChart>>(
+            listOutput.GetRawText(),
+            new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true,
+                NumberHandling =System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
+            }) ?? chartData;
+    }
+
     public async Task<List<Chart1BarChart>> GetChart1BarChartDataAsync(int ChartNo)
     {
         string endpoint =

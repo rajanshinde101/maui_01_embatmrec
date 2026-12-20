@@ -4,91 +4,230 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     x:Class="EmberATMReconMobile.Views.CBREntryPage"
+    Shell.NavBarIsVisible="False"
+    NavigationPage.HasNavigationBar="False"
     Title="CBR Entry"
     BackgroundColor="#F5F7FA">
 
-    <Grid RowDefinitions="*,Auto"
+
+
+    <Grid RowDefinitions="Auto,*,Auto"
           Padding="15">
 
-        <ScrollView Grid.Row="0">
+        <!-- ================================= -->
+        <!-- HEADER -->
+        <!-- ================================= -->
 
-            <VerticalStackLayout Spacing="15">
+        <Border
+            Grid.Row="0"
+            StrokeThickness="0"
+            Padding="20,30,20,22">
 
-                <Label Text="Terminal ID"
-                       FontAttributes="Bold"
-                       TextColor="#183153"/>
+            <Border.Background>
+                <LinearGradientBrush
+                    StartPoint="0,0"
+                    EndPoint="1,1">
 
-                <Grid ColumnDefinitions="*,Auto"
-                      ColumnSpacing="10"
-                      RowDefinitions="Auto,Auto,Auto,Auto,Auto"
-                      >
+                    <GradientStop
+                        Color="#512DA8"
+                        Offset="0.0"/>
 
-                    <Entry x:Name="TerminalIdEntry"
-                           Grid.Row="0"
-                           Grid.Column="0"
-                           Placeholder="Enter first 4 characters"
-                           TextChanged="OnTerminalIdTextChanged"
-                           ClearButtonVisibility="WhileEditing"/>
+                    <GradientStop
+                        Color="#852DBF"
+                        Offset="0.6"/>
 
-                    <Button x:Name="FetchButton"
-                            Grid.Row="0"
-                            Grid.Column="1"
-                            Text="Fetch"
-                            IsEnabled="False"
-                            BackgroundColor="#1565C0"
-                            Clicked="OnFetchClicked"/>
-                            
-                    <Label x:Name="AtmAddressLabel"/>
-                    <Label x:Name="GlAccountLabel"/>
-                    <Label x:Name="BalanceLabel"/>
-                    <Label x:Name="CashLoadTypeLabel"/>
-                </Grid>
+                    <GradientStop
+                        Color="#C13C9B"
+                        Offset="1.0"/>
 
-                <ActivityIndicator
-                    x:Name="TerminalSearchLoader"
-                    IsVisible="False"
-                    IsRunning="False"
-                    Color="#1565C0"/>
+                </LinearGradientBrush>
+            </Border.Background>
 
-                <CollectionView
-                    x:Name="TerminalSuggestions"
-                    IsVisible="False"
-                    HeightRequest="180"
-                    SelectionMode="Single"
-                    SelectionChanged="OnTerminalSelected">
+            <Grid ColumnDefinitions="Auto,*,Auto"
+                  ColumnSpacing="15">
 
-                    <CollectionView.ItemTemplate>
-                        <DataTemplate>
-                            <Grid Padding="12">
-                                <Label Text="{Binding}"
-                                       FontSize="15"
-                                       TextColor="#222222"/>
-                            </Grid>
-                        </DataTemplate>
-                    </CollectionView.ItemTemplate>
+                <!-- BACK BUTTON -->
 
-                </CollectionView>
+                <Label
+                    Grid.Column="0"
+                    Text="←"
+                    FontSize="28"
+                    TextColor="White"
+                    VerticalOptions="Center">
 
-            </VerticalStackLayout>
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer
+                            Tapped="OnBackClicked"/>
+                    </Label.GestureRecognizers>
 
+                </Label>
+
+                <!-- TITLE -->
+
+                <VerticalStackLayout
+                    Grid.Column="1"
+                    Spacing="3"
+                    VerticalOptions="Center">
+
+                    <Label
+                        Text="CBR Entry"
+                        FontSize="24"
+                        FontAttributes="Bold"
+                        TextColor="White"/>
+
+                    <Label
+                        Text="MatchPoint-CBR reading"
+                        FontSize="12"
+                        TextColor="#F1E6FA"/>
+
+                </VerticalStackLayout>
+
+                <!-- LOGO -->
+
+                <Border
+                    Grid.Column="2"
+                    BackgroundColor="#40FFFFFF"
+                    StrokeThickness="0"
+                    StrokeShape="RoundRectangle 18"
+                    WidthRequest="46"
+                    HeightRequest="46"
+                    VerticalOptions="Center">
+
+                    <Image
+                        Source="matchpointlogo_login.webp"
+                        Aspect="AspectFit"
+                        Margin="5"/>
+
+                </Border>
+
+            </Grid>
+
+        </Border>
+
+        <!-- ================================= -->
+        <!-- MAIN CONTENT -->
+        <!-- ================================= -->
+
+        <ScrollView Grid.Row="1"
+                    Margin="0"
+                    Padding="0,12,0,20"
+                    VerticalOptions="Fill"
+                    VerticalScrollBarVisibility="Default">
+            <ScrollView.Background>
+                <LinearGradientBrush
+                    StartPoint="0,0"
+                    EndPoint="1,1">
+
+                    <GradientStop
+                        Color="#F3E8FF"
+                        Offset="0.0"/>
+
+                    <GradientStop
+                        Color="#FCE7F3"
+                        Offset="0.5"/>
+
+                    <GradientStop
+                        Color="#F8F5FF"
+                        Offset="1.0"/>
+
+                </LinearGradientBrush>
+            </ScrollView.Background>
+
+            <Border
+                BackgroundColor="White"
+                StrokeThickness="0"
+                StrokeShape="RoundRectangle 20"
+                Padding="20"
+                Margin="12,0,12,12">
+
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Terminal ID"
+                           FontSize="21"
+                           FontAttributes="Bold"
+                           TextColor="#30234A"/>
+
+                    <Grid ColumnDefinitions="*,Auto"
+                          ColumnSpacing="10"
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+
+                        <Entry x:Name="TerminalIdEntry"
+                               Grid.Row="0"
+                               Grid.Column="0"
+                               Placeholder="Enter first 4 characters"
+                               TextChanged="OnTerminalIdTextChanged"
+                               ClearButtonVisibility="WhileEditing"/>
+
+                        <Button x:Name="FetchButton"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Text="Fetch"
+                                IsEnabled="False"
+                                TextColor="White"
+                                HeightRequest="52"
+                                CornerRadius="14"
+                                Clicked="OnFetchClicked">
+
+
+                        </Button>
+
+                        <Label x:Name="AtmAddressLabel"/>
+                        <Label x:Name="GlAccountLabel"/>
+                        <Label x:Name="BalanceLabel"/>
+                        <Label x:Name="CashLoadTypeLabel"/>
+                    </Grid>
+
+                    <ActivityIndicator
+                        x:Name="TerminalSearchLoader"
+                        IsVisible="False"
+                        IsRunning="False"
+                        Color="#1565C0"/>
+
+                    <CollectionView
+                        x:Name="TerminalSuggestions"
+                        IsVisible="False"
+                        HeightRequest="180"
+                        SelectionMode="Single"
+                        SelectionChanged="OnTerminalSelected">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Padding="12">
+                                    <Label Text="{Binding}"
+                                           FontSize="15"
+                                           TextColor="#222222"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+
+                </VerticalStackLayout>
+            </Border>
         </ScrollView>
 
-        <Grid Grid.Row="1"
+        <Grid Grid.Row="2"
               ColumnDefinitions="*,*"
               ColumnSpacing="10"
               Padding="0,10">
 
             <Button
                 x:Name="SaveButton"
-                Text="Save"
                 Grid.Column="0"
-                BackgroundColor="#1565C0"
+                Text="Save"
+                BackgroundColor="#512DA8"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="50"
                 Clicked="OnSaveClicked"/>
 
             <Button
-                Text="Back"
                 Grid.Column="1"
+                Text="Cancel"
                 BackgroundColor="#757575"
+                TextColor="White"
+                CornerRadius="12"
+                HeightRequest="50"
                 Clicked="OnBackClicked"/>
 
         </Grid>
