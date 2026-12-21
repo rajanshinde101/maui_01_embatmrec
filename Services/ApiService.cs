@@ -220,6 +220,23 @@ public class ApiService
                                     "Your session has expired. Please login again.");
                             }
                         }
+
+                        /*
+                        if (root.ValueKind == JsonValueKind.Object && 
+                            root.TryGetProperty("statusCode", out var status) &&
+                            status.TryGetInt32(out int apiStatus))
+                        {
+                            if (apiStatus == 100)
+                            {
+                                string errorMessage =
+                                    root.TryGetProperty("error", out var error)
+                                        ? error.GetString() ?? "Operation failed."
+                                        : "Operation failed.";
+
+                                throw new ApiBusinessException(errorMessage);
+                            }
+                        }
+                        */
                     }
                     catch (System.Text.Json.JsonException)
                     {
@@ -406,7 +423,7 @@ public class ApiService
             });
     }
 
-    
+
 
     public async Task<List<Chart2PieChart>> GetChart2PieChartDataAsync(int ChartNo)
     {
@@ -444,7 +461,7 @@ public class ApiService
             new JsonSerializerOptions
             {
                 PropertyNameCaseInsensitive = true,
-                NumberHandling =System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
+                NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
             }) ?? chartData;
     }
 
@@ -484,7 +501,7 @@ public class ApiService
             new JsonSerializerOptions
             {
                 PropertyNameCaseInsensitive = true,
-                NumberHandling =System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
+                NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
             }) ?? chartData;
     }
 
@@ -524,7 +541,7 @@ public class ApiService
             new JsonSerializerOptions
             {
                 PropertyNameCaseInsensitive = true,
-                NumberHandling =System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
+                NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowReadingFromString
             }) ?? chartData;
     }
 

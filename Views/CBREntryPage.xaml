@@ -10,9 +10,9 @@
     BackgroundColor="#F5F7FA">
 
 
-
-    <Grid RowDefinitions="Auto,*,Auto"
-          Padding="15">
+    <Grid
+        RowDefinitions="Auto, *, Auto"
+        Padding="15">
 
         <!-- ================================= -->
         <!-- HEADER -->
@@ -149,12 +149,15 @@
 
                     <Grid ColumnDefinitions="*,Auto"
                           ColumnSpacing="10"
-                          RowDefinitions="Auto,Auto,Auto,Auto,Auto">
+                          RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
 
                         <Entry x:Name="TerminalIdEntry"
                                Grid.Row="0"
                                Grid.Column="0"
                                Placeholder="Enter first 4 characters"
+                               BackgroundColor="#F7F4FA"
+                               TextColor="#30234A"
+                               PlaceholderColor="#A49AAF"
                                TextChanged="OnTerminalIdTextChanged"
                                ClearButtonVisibility="WhileEditing"/>
 
@@ -171,10 +174,45 @@
 
                         </Button>
 
-                        <Label x:Name="AtmAddressLabel"/>
-                        <Label x:Name="GlAccountLabel"/>
-                        <Label x:Name="BalanceLabel"/>
-                        <Label x:Name="CashLoadTypeLabel"/>
+                        <Label Text="Address:"
+                               FontAttributes="Bold"
+                               Grid.Row="1"
+                               Grid.Column="0"/>
+                        <Label x:Name="AtmAddressLabel"
+                               Grid.Row="1"
+                               Grid.Column="1"/>
+
+                        <Label Text="Account No:"
+                               FontAttributes="Bold"
+                               Grid.Row="2"
+                               Grid.Column="0"/>
+                        <Label x:Name="GlAccountLabel"
+                               Grid.Row="2"
+                               Grid.Column="1"/>
+
+                        <Label Text="Last Cut-Off date:"
+                               FontAttributes="Bold"
+                               Grid.Row="3"
+                               Grid.Column="0"/>
+                        <Label x:Name="LastCutoffLabel"
+                               Grid.Row="3"
+                               Grid.Column="1"/>
+
+                        <Label Text="Cash Balance:"
+                               FontAttributes="Bold"
+                               Grid.Row="4"
+                               Grid.Column="0"/>
+                        <Label x:Name="BalanceLabel"
+                               Grid.Row="4"
+                               Grid.Column="1"/>
+
+                        <Label Text="Casette Load Type:"
+                               FontAttributes="Bold"
+                               Grid.Row="5"
+                               Grid.Column="0"/>
+                        <Label x:Name="CashLoadTypeLabel"
+                               Grid.Row="5"
+                               Grid.Column="1"/>
                     </Grid>
 
                     <ActivityIndicator

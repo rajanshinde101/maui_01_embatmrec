@@ -7,8 +7,9 @@
     x:Class="EmberATMReconMobile.Views.DashboardChart"
     Shell.NavBarIsVisible="False"
     NavigationPage.HasNavigationBar="False"
+    Title="Dashboard"
     BackgroundColor="#F5F1FA"
-    Title="Dashboard">
+    >
 
     <Grid RowDefinitions="Auto,*">
 

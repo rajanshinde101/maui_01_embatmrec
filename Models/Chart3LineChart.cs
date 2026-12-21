@@ -4,7 +4,7 @@ namespace EmberATMReconMobile.Models;
 
 public class Chart3LineChart
 {
-    [JsonPropertyName("STATUS")]
+    [JsonPropertyName("MONTH")]
     public string MONTH { get; set; } = "";
     
     [JsonPropertyName("TOTALTXNS")]

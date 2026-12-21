@@ -145,6 +145,7 @@ public partial class CBREntryPage : ContentPage
 			GlAccountLabel.Text = atm.GLACCNO;
 			BalanceLabel.Text = atm.BALANCE;
 			CashLoadTypeLabel.Text = atm.ATMCASHLOADTYPE;
+			LastCutoffLabel.Text = atm.LASTCUTOFFDATE;
 
 			Serilog.Log.Information(
 				"ATM details fetched successfully");
